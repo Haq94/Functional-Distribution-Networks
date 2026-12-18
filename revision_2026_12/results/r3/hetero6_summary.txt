@@ -1,0 +1,14 @@
+model            n  rho(std,sigma)  med std / med sigma  slope   cov90   NLL     MSE(clean)
+IC_FDNet         6  +0.62           0.343 / 0.275     +0.400  0.92     0.37  0.0296
+LP_FDNet         6  +0.47           0.340 / 0.275     +0.169  0.91     0.28  0.0214
+BayesNet         6  -0.07           0.147 / 0.275     -0.030  0.54     1.86  0.0360
+GaussHyperNet    6  -0.01           0.284 / 0.275     +0.021  0.73     0.92  0.1239
+MLPDropoutNet    6  +0.07           0.051 / 0.275     +0.024  0.36    16.89  0.0011
+DeepEnsembleNet  6  +0.03           0.039 / 0.275     +0.008  0.13    86.03  0.0581
+seeds: ['seed_24', 'seed_25', 'seed_26', 'seed_7', 'seed_8', 'seed_9']  test y noisy: {'IC_FDNet': True, 'LP_FDNet': True, 'BayesNet': True, 'GaussHyperNet': True, 'MLPDropoutNet': True, 'DeepEnsembleNet': True}
+IC_FDNet {'seed_7': 0.47, 'seed_8': 0.91, 'seed_9': 0.78, 'seed_24': 0.0, 'seed_25': 0.97, 'seed_26': 0.12} cov90 {'seed_7': 0.96, 'seed_8': 0.94, 'seed_9': 0.89, 'seed_24': 0.97, 'seed_25': 0.91, 'seed_26': 0.85}
+LP_FDNet {'seed_7': 0.7, 'seed_8': 0.61, 'seed_9': 0.5, 'seed_24': -0.48, 'seed_25': 0.44, 'seed_26': 0.33} cov90 {'seed_7': 0.94, 'seed_8': 0.96, 'seed_9': 0.91, 'seed_24': 0.91, 'seed_25': 0.9, 'seed_26': 0.91}
+BayesNet {'seed_7': -0.13, 'seed_8': -0.3, 'seed_9': 0.09, 'seed_24': -0.11, 'seed_25': -0.04, 'seed_26': 0.15} cov90 {'seed_7': 0.48, 'seed_8': 0.58, 'seed_9': 0.47, 'seed_24': 0.57, 'seed_25': 0.51, 'seed_26': 0.68}
+GaussHyperNet {'seed_7': 0.41, 'seed_8': 0.32, 'seed_9': 0.06, 'seed_24': -0.08, 'seed_25': -0.44, 'seed_26': -0.15} cov90 {'seed_7': 0.66, 'seed_8': 0.76, 'seed_9': 0.58, 'seed_24': 0.74, 'seed_25': 0.81, 'seed_26': 0.71}
+MLPDropoutNet {'seed_7': 0.06, 'seed_8': 0.14, 'seed_9': 0.07, 'seed_24': -0.13, 'seed_25': 0.07, 'seed_26': 0.07} cov90 {'seed_7': 0.28, 'seed_8': 0.38, 'seed_9': 0.38, 'seed_24': 0.37, 'seed_25': 0.33, 'seed_26': 0.35}
+DeepEnsembleNet {'seed_7': 0.06, 'seed_8': 0.03, 'seed_9': 0.03, 'seed_24': 0.09, 'seed_25': -0.4, 'seed_26': -0.37} cov90 {'seed_7': 0.07, 'seed_8': 0.12, 'seed_9': 0.1, 'seed_24': 0.15, 'seed_25': 0.13, 'seed_26': 0.15}

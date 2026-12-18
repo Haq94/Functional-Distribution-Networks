@@ -1,0 +1,8 @@
+Paper-form sine amp*sin(freq*x), seeds 25 (1.54 sin 2.39x), 7, 8, 2; his trainer and __main__ settings; test grid, in-range |x|<=1
+model            R2_id median [min,max]   CRPS_id median   AUROC_ood median [min,max]
+IC_FDNet         0.988 [0.954,0.989]   0.0899   0.98 [0.88,0.98]
+LP_FDNet         0.992 [0.953,0.993]   0.0905   0.94 [0.76,1.00]
+BayesNet         0.970 [0.897,0.972]   0.1252   1.00 [1.00,1.00]
+GaussHyperNet    0.928 [0.624,0.946]   0.1857   1.00 [1.00,1.00]
+MLPDropoutNet    1.000 [0.999,1.000]   0.0153   1.00 [1.00,1.00]
+DeepEnsembleNet  0.920 [0.831,0.966]   0.1858   1.00 [1.00,1.00]
