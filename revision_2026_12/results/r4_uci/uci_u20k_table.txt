@@ -1,0 +1,72 @@
+
+concrete [random]
+model            n  RMSE     NLL     CRPS    cov90  cov90(no noise)
+IC_FDNet         3    6.858   3.542   3.869  0.89   0.85
+LP_FDNet         3    7.512   3.448   4.161  0.90   0.87
+BayesNet         3    9.965   3.982   6.482  1.00   1.00
+GaussHyperNet    3    9.383   3.742   5.277  0.88   0.85
+MLPDropoutNet    3    4.901   2.997   2.560  0.89   0.56
+DeepEnsembleNet  3    6.515   3.293   3.602  0.89   0.17
+
+concrete [extrap]
+model            n  RMSE in/out      NLL in/out       cov90 in/out  epi-var ratio out/in  AUROC
+IC_FDNet         3    6.33/ 11.32    3.35/176.65  0.91/0.56        0.44        0.28
+LP_FDNet         3    6.61/ 10.47    3.32/  4.20  0.92/0.84        1.42        0.65
+BayesNet         3   11.46/ 17.20    4.03/  4.51  0.99/1.00        2.68        0.89
+GaussHyperNet    3    8.22/ 24.92    3.53/  4.17  0.94/0.88        2.62        0.92
+MLPDropoutNet    3    4.75/ 12.56    2.98/  4.04  0.93/0.74        5.53        0.88
+DeepEnsembleNet  3    6.09/ 14.99    3.22/  4.95  0.91/0.60        4.01        0.88
+
+energy [random]
+model            n  RMSE     NLL     CRPS    cov90  cov90(no noise)
+IC_FDNet         3    2.162   2.552   1.458  0.97   0.97
+LP_FDNet         3    2.711   2.508   1.573  0.97   0.97
+BayesNet         3    3.700   3.428   3.244  1.00   1.00
+GaussHyperNet    3    3.910   2.904   2.337  0.96   0.96
+MLPDropoutNet    3    0.503   0.737   0.270  0.95   0.95
+DeepEnsembleNet  3    2.168   2.279   1.138  0.84   0.29
+
+energy [extrap]
+model            n  RMSE in/out      NLL in/out       cov90 in/out  epi-var ratio out/in  AUROC
+IC_FDNet         3    1.95/  2.79    2.49/  2.93  0.98/1.00        3.06        0.90
+LP_FDNet         3    2.81/  2.56    2.50/  2.60  0.95/0.98        1.55        0.78
+BayesNet         3    3.90/  4.41    3.47/  3.75  0.99/1.00        1.75        0.92
+GaussHyperNet    3    3.06/  2.04    2.89/  3.08  0.93/1.00        1.89        0.94
+MLPDropoutNet    3    0.43/  8.11    0.66/ 18.73  0.92/0.25        3.07        0.91
+DeepEnsembleNet  3    1.92/  2.69    2.09/  2.44  0.90/0.83        7.03        0.94
+
+wine-quality-red [random]
+model            n  RMSE     NLL     CRPS    cov90  cov90(no noise)
+IC_FDNet         3    0.614   0.943   0.344  0.91   0.62
+LP_FDNet         3    0.642   0.977   0.359  0.91   0.61
+BayesNet         3    0.652   1.085   0.385  0.95   0.95
+GaussHyperNet    3    0.642   0.982   0.361  0.92   0.66
+MLPDropoutNet    3    0.611   0.930   0.336  0.90   0.48
+DeepEnsembleNet  3    0.600   0.919   0.337  0.91   0.10
+
+wine-quality-red [extrap]
+model            n  RMSE in/out      NLL in/out       cov90 in/out  epi-var ratio out/in  AUROC
+IC_FDNet         3    0.62/  0.93    0.96/  1.37  0.90/0.83        0.73        0.35
+LP_FDNet         3    0.65/  0.83    0.99/  1.31  0.90/0.83        1.15        0.56
+BayesNet         3    0.70/  0.97    1.11/  1.58  0.93/0.99        4.08        0.96
+GaussHyperNet    3    0.65/  0.77    0.97/  1.19  0.91/0.94        3.34        0.94
+MLPDropoutNet    3    0.62/  0.93    0.94/  1.33  0.89/0.84        3.88        0.91
+DeepEnsembleNet  3    0.62/  0.79    0.94/  1.23  0.90/0.84        3.42        0.85
+
+yacht [random]
+model            n  RMSE     NLL     CRPS    cov90  cov90(no noise)
+IC_FDNet         3    1.658   2.688   1.581  0.97   0.97
+LP_FDNet         3    1.387   2.524   1.294  1.00   1.00
+BayesNet         3    4.664   3.769   4.544  1.00   1.00
+GaussHyperNet    3    3.644   2.975   2.347  1.00   1.00
+MLPDropoutNet    3    0.561   0.261   0.218  0.88   0.87
+DeepEnsembleNet  3    1.384   2.545   0.690  0.87   0.58
+
+yacht [extrap]
+model            n  RMSE in/out      NLL in/out       cov90 in/out  epi-var ratio out/in  AUROC
+IC_FDNet         3    1.12/  1.33    2.79/  3.17  1.00/1.00        2.81        0.79
+LP_FDNet         3    1.77/  2.96    2.58/  2.91  1.00/0.99        1.99        0.77
+BayesNet         3    5.06/  5.30    3.80/  4.10  1.00/1.00        1.73        0.85
+GaussHyperNet    3    3.58/  3.73    2.99/  3.21  1.00/1.00        1.52        0.76
+MLPDropoutNet    3    0.55/  0.96    0.53/  0.91  0.89/0.73        0.97        0.54
+DeepEnsembleNet  3    1.48/  1.16    1.77/  1.54  0.89/0.95        3.91        0.85

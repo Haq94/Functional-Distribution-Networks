@@ -41,3 +41,37 @@ The FDNs are the only models with close-to-nominal coverage on every seed
 (0.85 to 0.97). Tracking of the noise shape is clear on 4 of 6 seeds for IC-FDN
 and weaker for LP-FDN. Files: `results/r3/hetero6_summary.txt`,
 `results/r3/hetero_eval.json`, `results/dec17/`.
+
+## 3. Real data: UCI regression benchmark (round 4, `scripts/uci_fdn.py`)
+
+Six standard UCI datasets from the public Gal and Ghahramani benchmark release
+(github.com/yaringal/DropoutUncertaintyExps): concrete, energy, yacht, kin8nm,
+power-plant, wine-quality-red. Your original models and trainer
+(SingleTaskTrainer, MSE + beta*KL, cosine beta, 400 epochs, MC 100 at test).
+Two splits, 3 seeds each: random 80/10/10, and extrapolation (top 20% along the
+first principal component held out as out-of-distribution). A noise variance
+is fitted on the validation split for every model. Full tables:
+`results/r4_uci/uci_table.txt` (400 epochs) and `uci_u20k_table.txt` (at least
+20k updates, small datasets only).
+
+What it shows (400 epochs):
+- Accuracy: both FDNs beat BayesNet and GaussHyperNet on RMSE everywhere, but
+  trail MC dropout (e.g. kin8nm IC 0.116, LP 0.114, dropout 0.076; power IC 4.32,
+  dropout 3.98) and are close to deep ensembles.
+- Calibration: the FDN's own predictive spread gives near-nominal 90% coverage
+  without the fitted noise term (IC 0.87 to 0.99 on 5 of 6 datasets; wine 0.65).
+  Dropout's own spread covers 0.29 to 0.95 and ensembles' 0.09 to 0.32.
+- Out-of-distribution detection with the model's own variance is weak for IC
+  (AUROC 0.24 on power to 0.88 on energy); BayesNet and dropout are usually higher.
+
+Longer training (at least 20k updates; yacht, energy, concrete, wine):
+- The small datasets were undertrained at 400 epochs: yacht RMSE IC 4.78 -> 1.66,
+  LP -> 1.39 (dropout 0.56); energy IC 2.65 -> 2.16.
+- FDN intervals stay wide on yacht (coverage 0.97 to 1.0, NLL about 2.6 vs
+  dropout 0.26).
+- Extrapolation on energy: with longer training dropout breaks out of
+  distribution (RMSE 0.43 in / 8.11 out, coverage 0.25 out), while IC stays at
+  1.95 / 2.79 with full coverage. On concrete one IC seed blows up out of
+  distribution (OOD NLL 177).
+
+Data files are verified against `results/r4_uci/data_SHA256SUMS`.
